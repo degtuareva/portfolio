@@ -9,6 +9,7 @@
           'Fullstack разработчик',
           'Java & Spring Boot',
           'React Frontend',
+          'Android Developer (Java)',
           'GPT-4o-mini интеграции'
         ],
         typeSpeed: 50,
@@ -35,6 +36,12 @@
 
     // Проекты
     const projects = [
+      {
+        name: 'Credit Calculator Android',
+        url: 'https://github.com/degtuareva/My_First_Android_Launcher',
+        description: 'Нативное Android-приложение для расчёта кредитов с синхронизацией истории.',
+        tech: ['Java', 'Android Studio', 'Retrofit', 'Room', 'Material Design 3']
+      },
       {
         name: 'User Service',
         url: 'https://github.com/degtuareva/user-service',
