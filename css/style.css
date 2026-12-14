@@ -4,23 +4,23 @@
 
 :root {
   /* Основной фон */
-  --bg: #191620;
-  --bg-soft: #211c2b;
+  --bg: #0b2a33;
+  --bg-soft: #123a44;
 
   /* Карточки и панели */
-  --surface: #282232;
-  --surface-hi: #332b40;
+  --surface: #1a4a56;
+  --surface-hi: #235a68;
 
   /* Рамки */
-  --line: #463b54;
+  --line: #2e6b7a;
 
   /* Текст */
-  --text: #f3edf7;
-  --muted: #b9adc5;
+  --text: #ffffff;
+  --muted: #b8d4dc;
 
-  /* Лавандовый акцент */
-  --accent: #c4a7e7;
-  --accent-dim: rgba(196, 167, 231, 0.12);
+  /* Акцент */
+  --accent: #4caf50;
+  --accent-dim: rgba(76, 175, 80, 0.2);
 
   /* Статус под фотографией */
   --amber: #edc99b;
@@ -50,19 +50,17 @@ html {
 body {
   margin: 0;
   background-color: var(--bg);
-
   background-image:
     radial-gradient(
       ellipse at 10% 0%,
-      rgba(196, 167, 231, 0.09),
+      rgba(76, 175, 80, 0.08),
       transparent 45%
     ),
     radial-gradient(
       ellipse at 90% 25%,
-      rgba(224, 170, 180, 0.05),
+      rgba(0, 188, 212, 0.06),
       transparent 40%
     );
-
   color: var(--text);
   font-family: var(--font-body);
   line-height: 1.6;
@@ -107,16 +105,31 @@ img {
 }
 
 .eyebrow {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 0.6rem;
   color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .eyebrow::before {
-  content: "// ";
-  color: var(--muted);
+  content: "";
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.section-head .eyebrow,
+.about .eyebrow {
+  justify-content: center;
 }
 
 section {
@@ -147,7 +160,7 @@ section {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(11, 18, 32, 0.92);
+  background: rgba(11, 42, 51, 0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -164,8 +177,10 @@ section {
 .nav-logo {
   flex-shrink: 0;
   color: var(--text);
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
   font-weight: 600;
+  letter-spacing: -0.04em;
   text-decoration: none;
 }
 
@@ -183,7 +198,7 @@ section {
 
 .nav-links a {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.85rem;
   text-decoration: none;
   transition: color 0.2s ease;
@@ -196,11 +211,12 @@ section {
 .nav-cta {
   flex-shrink: 0;
   padding: 8px 15px;
-  border-radius: 6px;
+  border-radius: 999px;
   background: var(--accent);
   color: var(--bg);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.8rem;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -276,11 +292,13 @@ section {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 20px;
+  min-height: 46px;
+  padding: 12px 22px;
   border: 1px solid transparent;
-  border-radius: 7px;
-  font-family: var(--font-mono);
+  border-radius: 999px;
+  font-family: var(--font-body);
   font-size: 0.9rem;
+  font-weight: 600;
   text-decoration: none;
   transition:
     transform 0.15s ease,
@@ -290,22 +308,27 @@ section {
 
 .btn-primary {
   background: var(--accent);
-  color: #06120f;
+  color: var(--bg);
+  box-shadow: 0 8px 24px var(--accent-dim);
 }
 
 .btn-primary:hover {
+  background: var(--text);
+  color: var(--bg);
   transform: translateY(-2px);
 }
 
 .btn-outline {
   border-color: var(--line);
+  background: var(--surface);
   color: var(--text);
 }
 
 .btn-outline:hover {
   transform: translateY(-2px);
   border-color: var(--accent);
-  color: var(--accent);
+  background: var(--accent-dim);
+  color: var(--text);
 }
 
 .hero-stats {
@@ -333,7 +356,6 @@ section {
 
 /* ==========================================================
    ФОТОГРАФИЯ
-   Эти стили находятся СНАРУЖИ медиазапросов
    ========================================================== */
 
 .hero-frame {
@@ -350,8 +372,9 @@ section {
   height: 260px;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 70px 24px 70px 24px;
   background: var(--surface);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
   overflow: visible;
 }
 
@@ -359,7 +382,7 @@ section {
   position: absolute;
   inset: 8px;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 62px 18px 62px 18px;
   background: var(--surface-hi);
 }
 
@@ -373,49 +396,12 @@ section {
   margin: 0;
   object-fit: cover;
   object-position: center 30%;
-  border-radius: 8px;
+  border-radius: 62px 18px 62px 18px;
 }
-
-/* Декоративные углы */
 
 .hero-frame .corner {
-  position: absolute;
-  z-index: 2;
-  width: 18px;
-  height: 18px;
-  border: 2px solid var(--accent);
-  pointer-events: none;
+  display: none;
 }
-
-.hero-frame .corner.tl {
-  top: -6px;
-  left: -6px;
-  border-right: none;
-  border-bottom: none;
-}
-
-.hero-frame .corner.tr {
-  top: -6px;
-  right: -6px;
-  border-left: none;
-  border-bottom: none;
-}
-
-.hero-frame .corner.bl {
-  bottom: -6px;
-  left: -6px;
-  border-right: none;
-  border-top: none;
-}
-
-.hero-frame .corner.br {
-  bottom: -6px;
-  right: -6px;
-  border-left: none;
-  border-top: none;
-}
-
-/* Статус */
 
 .hero-frame .tag {
   position: absolute;
@@ -423,13 +409,13 @@ section {
   bottom: -14px;
   left: 50%;
   transform: translateX(-50%);
-  padding: 6px 12px;
+  padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: var(--bg);
-  color: var(--amber);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  background: var(--surface);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -471,9 +457,16 @@ section {
 
 .skill-card {
   padding: 18px 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  background: linear-gradient(
+    120deg,
+    #56ab2f 0%,
+    #00c9a7 40%,
+    #0072ff 100%
+  );
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .skill-top {
@@ -485,18 +478,19 @@ section {
 }
 
 .skill-name {
+  color: #ffffff;
   font-weight: 600;
 }
 
 .skill-pct {
-  color: var(--accent);
+  color: #ffffff;
   font-family: var(--font-mono);
   font-size: 0.8rem;
 }
 
 .skill-desc {
   margin-bottom: 12px;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.92);
   font-size: 0.85rem;
 }
 
@@ -509,11 +503,15 @@ section {
   flex: 1;
   height: 8px;
   border-radius: 2px;
-  background: var(--line);
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .meter i.on {
-  background: var(--accent);
+  background: #ffffff;
+}
+
+.meter[hidden] {
+  display: none;
 }
 
 /* ==========================================================
@@ -524,7 +522,7 @@ section {
   margin-top: 32px;
   padding: 28px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 18px;
   background: linear-gradient(
     180deg,
     var(--surface-hi),
@@ -560,7 +558,7 @@ section {
   min-width: 0;
   padding: 14px 16px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 18px;
   background: var(--bg-soft);
 }
 
@@ -603,30 +601,46 @@ section {
 
 .project-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   min-width: 0;
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  background: linear-gradient(
+    120deg,
+    #56ab2f 0%,
+    #00c9a7 40%,
+    #0072ff 100%
+  );
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
   transition:
     border-color 0.2s ease,
-    transform 0.2s ease;
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .project-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
 }
 
+.project-card h3,
 .project-card h4 {
-  margin-bottom: 8px;
-  font-size: 1.05rem;
+  margin-bottom: 12px;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 1.18rem;
 }
 
 .project-card p {
   margin: 0;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.92);
   font-size: 0.9rem;
+  line-height: 1.75;
 }
 
 .project-tech {
@@ -638,12 +652,62 @@ section {
 
 .tech-tag {
   padding: 3px 10px;
-  border: 1px solid rgba(79, 209, 197, 0.25);
-  border-radius: 20px;
-  background: var(--accent-dim);
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+}
+
+.project-card--featured {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: linear-gradient(
+    120deg,
+    #4caf50 0%,
+    #00c9a7 45%,
+    #1976d2 100%
+  );
+}
+
+#projects .container > .project-card--featured {
+  margin-bottom: 32px;
+}
+
+.project-label {
+  display: inline-flex;
+  margin-bottom: 18px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.project-actions .btn {
+  font-size: 0.85rem;
+}
+
+.project-card .btn-outline {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: transparent;
+  color: #ffffff;
+}
+
+.project-card .btn-outline:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
 }
 
 /* ==========================================================
@@ -716,6 +780,16 @@ section {
   font-size: 0.92rem;
 }
 
+.education-subhead {
+  margin-top: 48px;
+  margin-bottom: 32px;
+}
+
+.education-subhead h3 {
+  color: var(--text);
+  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+}
+
 /* ==========================================================
    КОНТАКТЫ
    ========================================================== */
@@ -737,12 +811,13 @@ section {
 .contact-list a {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 10px;
-  padding: 14px 18px;
+  padding: 18px 22px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  font-family: var(--font-mono);
+  border-radius: 18px;
+  background: var(--surface);
+  font-family: var(--font-body);
   font-size: 0.92rem;
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -804,6 +879,10 @@ footer {
 
   .hero-actions,
   .hero-stats {
+    justify-content: center;
+  }
+
+  .hero .eyebrow {
     justify-content: center;
   }
 
@@ -904,6 +983,14 @@ footer {
   .contact-list a {
     font-size: 0.78rem;
   }
+
+  .project-card {
+    padding: 22px;
+  }
+
+  .project-actions .btn {
+    width: 100%;
+  }
 }
 
 /* ==========================================================
@@ -922,480 +1009,4 @@ footer {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-}
-/* Навигация в цвет новой темы */
-.site-nav {
-  background: rgba(25, 22, 32, 0.94);
-}
-
-/* Тёмный текст на лавандовой кнопке */
-.btn-primary {
-  color: var(--bg);
-}
-
-/* Рамки тегов технологий */
-.tech-tag {
-  border-color: rgba(196, 167, 231, 0.25);
-}
-/* Подзаголовок внутри блока образования */
-.education-subhead {
-  margin-top: 48px;
-  margin-bottom: 32px;
-}
-
-.education-subhead h3 {
-  color: var(--text);
-  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
-}
-/* ==========================================================
-   ПЕРСОНАЛЬНОЕ ОФОРМЛЕНИЕ ПОРТФОЛИО
-   ========================================================== */
-
-/* Более мягкая типографика вместо терминального оформления */
-
-.nav-links a,
-.nav-cta,
-.btn,
-.contact-list a {
-  font-family: var(--font-body);
-}
-
-.nav-logo {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  letter-spacing: -0.04em;
-}
-
-/* Подписи без символов // */
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: "";
-  display: block;
-  flex-shrink: 0;
-  width: 24px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent);
-}
-
-.section-head .eyebrow,
-.about .eyebrow {
-  justify-content: center;
-}
-
-/* Кнопки-капсулы */
-
-.btn,
-.nav-cta {
-  border-radius: 999px;
-  font-weight: 600;
-}
-
-.btn {
-  min-height: 46px;
-  padding: 12px 22px;
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: var(--bg);
-  box-shadow: 0 8px 24px var(--accent-dim);
-}
-
-.btn-primary:hover {
-  background: var(--text);
-  color: var(--bg);
-  transform: translateY(-2px);
-}
-
-.btn-outline {
-  border-color: var(--line);
-  background: var(--surface);
-}
-
-.btn-outline:hover {
-  border-color: var(--accent);
-  background: var(--accent-dim);
-  color: var(--text);
-}
-
-/* Убираем характерные уголки референса */
-
-.hero-frame .corner {
-  display: none;
-}
-
-/* Новая форма рамки, без изменения размеров фотографии */
-
-.hero-frame .plate {
-  border-radius: 70px 24px 70px 24px;
-  border-color: var(--line);
-  background: var(--surface);
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
-}
-
-.hero-frame .photo-box,
-.hero-frame .photo-box .hero-photo {
-  border-radius: 62px 18px 62px 18px;
-}
-
-.hero-frame .tag {
-  padding: 8px 14px;
-  border-color: var(--line);
-  background: var(--surface);
-  color: var(--accent);
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-}
-
-/* Карточки с более мягкой формой */
-
-.skill-card,
-.ai-panel,
-.ai-item {
-  border-radius: 18px;
-}
-
-.project-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 26px;
-  border-radius: 24px 24px 24px 8px;
-  background: var(--surface);
-}
-
-.project-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
-}
-
-.project-card h4 {
-  margin-bottom: 12px;
-  font-family: var(--font-body);
-  font-size: 1.18rem;
-}
-
-.project-card p {
-  line-height: 1.75;
-}
-
-/* Новый проект */
-
-.project-card--featured {
-  border-color: var(--accent);
-  background:
-    linear-gradient(
-      135deg,
-      var(--accent-dim),
-      transparent 75%
-    ),
-    var(--surface);
-}
-
-.project-label {
-  display: inline-flex;
-  margin-bottom: 18px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--accent-dim);
-  color: var(--accent);
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-/* Теги — небольшие плашки вместо капсул */
-
-.tech-tag {
-  border-radius: 7px;
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-}
-
-/* Кнопки в нижней части карточек */
-
-.project-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  width: 100%;
-  margin-top: auto;
-  padding-top: 24px;
-}
-
-.project-actions .btn {
-  font-size: 0.85rem;
-}
-
-/* Контакты */
-
-.contact-list a {
-  justify-content: flex-start;
-  padding: 18px 22px;
-  border-radius: 18px;
-  background: var(--surface);
-}
-
-/* Адаптивность */
-
-@media (max-width: 860px) {
-  .hero .eyebrow {
-    justify-content: center;
-  }
-}
-
-@media (max-width: 480px) {
-  .project-card {
-    padding: 22px;
-  }
-
-  .project-actions .btn {
-    width: 100%;
-  }
-}
-/* ==========================================================
-   ПЕРСОНАЛЬНОЕ ОФОРМЛЕНИЕ ПОРТФОЛИО
-   ========================================================== */
-
-/* Более мягкая типографика вместо терминального оформления */
-
-.nav-links a,
-.nav-cta,
-.btn,
-.contact-list a {
-  font-family: var(--font-body);
-}
-
-.nav-logo {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  letter-spacing: -0.04em;
-}
-
-/* Подписи без символов // */
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: "";
-  display: block;
-  flex-shrink: 0;
-  width: 24px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent);
-}
-
-.section-head .eyebrow,
-.about .eyebrow {
-  justify-content: center;
-}
-
-/* Кнопки-капсулы */
-
-.btn,
-.nav-cta {
-  border-radius: 999px;
-  font-weight: 600;
-}
-
-.btn {
-  min-height: 46px;
-  padding: 12px 22px;
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: var(--bg);
-  box-shadow: 0 8px 24px var(--accent-dim);
-}
-
-.btn-primary:hover {
-  background: var(--text);
-  color: var(--bg);
-  transform: translateY(-2px);
-}
-
-.btn-outline {
-  border-color: var(--line);
-  background: var(--surface);
-}
-
-.btn-outline:hover {
-  border-color: var(--accent);
-  background: var(--accent-dim);
-  color: var(--text);
-}
-
-/* Убираем характерные уголки референса */
-
-.hero-frame .corner {
-  display: none;
-}
-
-/* Новая форма рамки, без изменения размеров фотографии */
-
-.hero-frame .plate {
-  border-radius: 70px 24px 70px 24px;
-  border-color: var(--line);
-  background: var(--surface);
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
-}
-
-.hero-frame .photo-box,
-.hero-frame .photo-box .hero-photo {
-  border-radius: 62px 18px 62px 18px;
-}
-
-.hero-frame .tag {
-  padding: 8px 14px;
-  border-color: var(--line);
-  background: var(--surface);
-  color: var(--accent);
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-}
-
-/* Карточки с более мягкой формой */
-
-.skill-card,
-.ai-panel,
-.ai-item {
-  border-radius: 18px;
-}
-
-.project-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 26px;
-  border-radius: 24px 24px 24px 8px;
-  background: var(--surface);
-}
-
-.project-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
-}
-
-.project-card h4 {
-  margin-bottom: 12px;
-  font-family: var(--font-body);
-  font-size: 1.18rem;
-}
-
-.project-card p {
-  line-height: 1.75;
-}
-
-/* Новый проект */
-
-.project-card--featured {
-  border-color: var(--accent);
-  background:
-    linear-gradient(
-      135deg,
-      var(--accent-dim),
-      transparent 75%
-    ),
-    var(--surface);
-}
-
-.project-label {
-  display: inline-flex;
-  margin-bottom: 18px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--accent-dim);
-  color: var(--accent);
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-/* Теги — небольшие плашки вместо капсул */
-
-.tech-tag {
-  border-radius: 7px;
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-}
-
-/* Кнопки в нижней части карточек */
-
-.project-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  width: 100%;
-  margin-top: auto;
-  padding-top: 24px;
-}
-
-.project-actions .btn {
-  font-size: 0.85rem;
-}
-
-/* Контакты */
-
-.contact-list a {
-  justify-content: flex-start;
-  padding: 18px 22px;
-  border-radius: 18px;
-  background: var(--surface);
-}
-
-/* Адаптивность */
-
-@media (max-width: 860px) {
-  .hero .eyebrow {
-    justify-content: center;
-  }
-}
-
-@media (max-width: 480px) {
-  .project-card {
-    padding: 22px;
-  }
-
-  .project-actions .btn {
-    width: 100%;
-  }
-}
-/* Отступ между новым проектом и остальными карточками */
-#projects .container > .project-card--featured {
-  margin-bottom: 32px;
-}
-
-/* Заголовок отдельной карточки проекта */
-.project-card h3 {
-  margin-bottom: 12px;
-  font-family: var(--font-body);
-  font-size: 1.18rem;
-}
-
-/* Скрываем старые шкалы, пока их код остаётся в app.js */
-.meter[hidden] {
-  display: none;
 }
